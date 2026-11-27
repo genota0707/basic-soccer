@@ -64,7 +64,7 @@
                     row.className = 'flex items-center justify-between gap-2 bg-black/40 p-3 rounded-xl border border-white/5';
                     row.append(label('span', slot.time, 'text-xs sm:text-sm font-bold text-white'));
                     const available = slot.status === '空きあり';
-                    row.append(label('span', available ? '◯ 空きあり' : `✕ ${slot.status}`,
+                    if (slot.status) row.append(label('span', available ? '◯ 空きあり' : `✕ ${slot.status}`,
                         `text-[11px] font-bold px-2 py-0.5 rounded-md ${available ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-slate-700 text-slate-400'}`));
                     rows.append(row);
                 });
